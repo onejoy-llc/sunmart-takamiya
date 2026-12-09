@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>管理画面｜サンマート高宮店</title>
+<style>
+:root{--bk:#0d0b08;--panel:#17130d;--line:#3a2f18;--gold:#e2b84a;--gold-l:#fff3c0;--ink:#f4ecd8;--mute:#a79a7c;--ok:#59e08b;--ng:#ff7a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bk);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:15px;line-height:1.7;padding-bottom:110px}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:10;background:rgba(13,11,8,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:17px;margin-right:auto;letter-spacing:.06em}
+header h1 b{color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px}
+.guide{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 18px;margin-bottom:22px;font-size:14px}
+.guide ol{margin:6px 0 0 1.4em}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+nav.tabs button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px 14px;cursor:pointer;border-radius:4px}
+nav.tabs button.on{background:var(--gold);color:#120d02;border-color:var(--gold)}
+section.pane{display:none}
+section.pane.on{display:block}
+h2{font-size:19px;color:var(--gold);margin:6px 0 4px}
+.desc{color:var(--mute);font-size:13px;margin-bottom:16px}
+.f{margin-bottom:16px}
+.f label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+.f small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#0a0806;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:92px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 14px 2px;margin-bottom:12px}
+.item__head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.item__head b{margin-right:auto;color:var(--gold-l);font-size:13px}
+.mini{font:inherit;font-size:12px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:3px 9px;cursor:pointer}
+.mini:hover{border-color:var(--gold);color:var(--gold)}
+.mini.del:hover{border-color:var(--ng);color:var(--ng)}
+.add{font:inherit;font-weight:700;color:var(--gold);background:none;border:1px dashed var(--gold);border-radius:6px;padding:10px;width:100%;cursor:pointer;margin-bottom:20px}
+.add:hover{background:rgba(226,184,74,.1)}
+.img{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.img img{width:130px;height:170px;object-fit:cover;border:1px solid var(--gold);background:#000}
+.btn{font:inherit;font-weight:700;border:0;border-radius:4px;padding:11px 20px;cursor:pointer}
+.btn--save{background:var(--gold);color:#120d02}
+.btn--pub{background:none;color:var(--gold-l);border:1px solid var(--gold)}
+.btn--view{background:none;color:var(--ink);border:1px solid var(--line);text-decoration:none;font-size:13px;padding:10px 14px;border-radius:4px;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+footer.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(13,11,8,.96);border-top:1px solid var(--gold);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:10}
+#msg{font-size:13px;font-weight:700;min-width:200px}
+#msg.ok{color:var(--ok)}#msg.ng{color:var(--ng)}#msg.warn{color:var(--gold)}
+.away{max-width:560px;margin:80px auto;padding:30px;background:var(--panel);border:1px solid var(--gold);text-align:center}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>SUNMART</b> 高宮店　管理画面</h1>
+  <a class="btn--view" href="../" target="_blank" rel="noopener">サイトを見る ↗</a>
+</header>
+
+<div class="wrap" id="app" hidden>
+  <div class="guide">
+    <b>使い方</b>
+    <ol>
+      <li>上のタブから直したい場所を選び、文字を書きかえます。</li>
+      <li>下の<b>「保存する」</b>を押します（このMacの中のサイトに反映されます）。</li>
+      <li>「サイトを見る」で確認し、よければ<b>「サイトに公開する」</b>を押します。1〜2分でネット上のサイトが変わります。</li>
+    </ol>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panes"></div>
+</div>
+
+<div class="away" id="away" hidden>
+  <h2>管理画面はお店のMacの中だけで動きます</h2>
+  <p style="margin-top:12px">サイトのフォルダにある<b>「管理画面を開く.command」</b>をダブルクリックして開いてください。</p>
+  <p style="margin-top:12px"><a href="../">サイトに戻る</a></p>
+</div>
+
+<footer class="bar" id="bar" hidden>
+  <span id="msg"></span>
+  <button class="btn btn--save" id="save">保存する</button>
+  <button class="btn btn--pub" id="publish">サイトに公開する</button>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const $ = (s) => document.querySelector(s);
+  if (!local) { $('#away').hidden = false; return; }
+
+  const GOLD = '金色にしたい部分は *こう* と * ではさみます。行を変えると改行されます。';
+  // 画面の定義：type は text / area / image / list
+  const SCHEMA = [
+    { id: 'info', name: '基本情報', desc: '営業時間や電話番号。サイト全体（トップ・アクセス・フッター・スマホ下のボタン）に反映されます。', fields: [
+      { k: 'info.name', l: '店名' }, { k: 'info.company', l: '会社名' },
+      { k: 'info.open', l: '開店時間', h: '例：7:00（「営業中」の表示もこの時間で切り替わります）', half: 1 }, { k: 'info.close', l: '閉店時間', h: '例：19:00', half: 1 },
+      { k: 'info.holiday', l: '定休日の表示', h: '例：年中無休' },
+      { k: 'info.zip', l: '郵便番号', half: 1 }, { k: 'info.tel', l: '電話番号', half: 1 },
+      { k: 'info.address', l: '住所' }, { k: 'info.mail', l: 'メールアドレス' },
+      { k: 'info.instagram', l: 'メインのInstagram', h: 'フッターとスマホ下のボタンから開くアカウントのURL' },
+    ] },
+    { id: 'news', name: 'お知らせ', desc: '臨時休業やセールなどのお知らせ。1件以上あるとトップのすぐ下に「お知らせ」欄が出ます。0件なら欄ごと消えます。', fields: [
+      { k: 'news', type: 'list', item: 'お知らせ', add: 'お知らせを追加', top: 1, fields: [
+        { k: 'date', l: '日付', h: '例：2026.12.20' }, { k: 'title', l: 'タイトル', h: '例：年末年始の営業時間について' }, { k: 'text', l: '本文（なくてもOK）', type: 'area' },
+      ] },
+    ] },
+    { id: 'hero', name: 'トップ', desc: 'サイトを開いて最初に出る大きな画面です。', fields: [
+      { k: 'hero.image', l: '背景の写真', type: 'image', h: '縦長の写真がきれいに出ます。変えたあとは必ず「サイトを見る」で見え方を確認してください。' },
+      { k: 'hero.small', l: '見出し（上の小さい行）' },
+      { k: 'hero.accent', l: '見出し（金色の太い英数字）', half: 1 }, { k: 'hero.large', l: '見出し（その続き）', half: 1 },
+      { k: 'hero.lead', l: '見出しの下の文', type: 'area' },
+      { k: 'plates.title', l: '右の看板のタイトル', half: 1 }, { k: 'plates.note', l: '右の看板の小さい文', half: 1 },
+    ] },
+    { id: 'about', name: '私たちのこと', desc: 'お店の紹介文と、大きな数字4つです。', fields: [
+      { k: 'about.title', l: '見出し', type: 'area', h: GOLD },
+      { k: 'about.text1', l: '紹介文1', type: 'area', h: '目立たせたい部分は *こう* と * ではさみます。' },
+      { k: 'about.text2', l: '紹介文2', type: 'area' },
+      { k: 'about.nums', type: 'list', item: '数字', add: '数字を追加', fields: [
+        { k: 'pre', l: '数字の前の文字', h: '例：朝、★', half: 1 }, { k: 'value', l: '数字', h: '例：365', half: 1 },
+        { k: 'unit', l: '数字の後の文字', h: '例：日', half: 1 }, { k: 'label', l: '説明', half: 1 },
+      ] },
+    ] },
+    { id: 'floor', name: 'フロアガイド', desc: '各フロアの取扱商品です。', fields: [
+      { k: 'floor.title', l: '見出し', type: 'area', h: GOLD }, { k: 'floor.lead', l: '説明文', type: 'area' },
+      { k: 'floor.floors', type: 'list', item: 'フロア', add: 'フロアを追加', fields: [
+        { k: 'no', l: '階数（数字だけ）', half: 1 }, { k: 'title', l: 'フロアの名前', half: 1 },
+        { k: 'items', l: '取扱商品（1行に1つ）', type: 'area', tall: 1, h: '行の先頭に ★ を付けると金色で目立ちます。例：★工具' },
+      ] },
+    ] },
+    { id: 'team', name: '工事・工作・Instagram', desc: 'Instagramへつながる5つの行です。', fields: [
+      { k: 'team.title', l: '見出し', type: 'area', h: GOLD }, { k: 'team.lead', l: '説明文', type: 'area' },
+      { k: 'team.rows', type: 'list', item: '行', add: '行を追加', fields: [
+        { k: 'k', l: '大きい文字', h: '例：工事', half: 1 }, { k: 'en', l: '英語の小さい文字', h: '例：Construction', half: 1 },
+        { k: 't', l: '説明', h: '例：ちょこちょこ工事隊' }, { k: 'url', l: 'InstagramのURL', h: 'https:// から入れてください' },
+      ] },
+    ] },
+    { id: 'service', name: 'サービス', desc: '電球の枠が付いた2枚のカードです。', fields: [
+      { k: 'service.title', l: '見出し', type: 'area', h: GOLD },
+      { k: 'service.cards', type: 'list', item: 'カード', add: 'カードを追加', fields: [
+        { k: 'en', l: '英語の小さい文字', half: 1 }, { k: 'title', l: 'タイトル', half: 1 },
+        { k: 'big', l: '大きい文字', h: '例：7:00〜19:00 / 1,000', half: 1 }, { k: 'unit', l: '大きい文字の後ろ', h: '例：円以上（なくてもOK）', half: 1 },
+        { k: 'text', l: '説明文', type: 'area' },
+      ] },
+    ] },
+    { id: 'voice', name: 'クチコミ', desc: 'Googleクチコミの点数と、よく話題になることです。', fields: [
+      { k: 'voice.score', l: '点数', h: '例：4.0（星の数も自動で変わります）', half: 1 }, { k: 'voice.count', l: 'クチコミの件数', h: '例：749', half: 1 },
+      { k: 'voice.title', l: '見出し', type: 'area', h: GOLD },
+      { k: 'voice.tags', l: 'よく話題になること（1行に1つ）', type: 'area', tall: 1, h: '件数を付けるときは「DIY|47」のように | で区切ります。' },
+      { k: 'voice.note', l: '説明文', type: 'area' },
+    ] },
+    { id: 'etc', name: '流れる帯・その他', desc: '横に流れる帯の文字と、アクセス・フッターの文です。', fields: [
+      { k: 'bands.gold', l: '上の金色の帯（1行に1つ）', type: 'area', tall: 1 },
+      { k: 'bands.black', l: '上の黒い帯（1行に1つ・英語がおすすめ）', type: 'area' },
+      { k: 'bands.bottom', l: '下の金色の帯（1行に1つ）', type: 'area', h: '営業時間や電話番号を変えたときは、ここも直してください。' },
+      { k: 'access.title', l: 'アクセスの見出し', type: 'area', h: GOLD },
+      { k: 'footer.small', l: 'フッターの電話番号の上の文' },
+    ] },
+  ];
+
+  let D = null, dirty = false;
+  const msg = (t, c) => { const m = $('#msg'); m.textContent = t; m.className = c || ''; };
+  const touch = () => { dirty = true; msg('まだ保存していない変更があります', 'warn'); };
+  const getP = (o, k) => k.split('.').reduce((a, x) => (a == null ? a : a[x]), o);
+  const setP = (o, k, v) => { const ks = k.split('.'); const last = ks.pop(); ks.reduce((a, x) => (a[x] = a[x] || {}), o)[last] = v; };
+  const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([a, v]) => (a in e ? (e[a] = v) : e.setAttribute(a, v))); [].concat(kids || []).forEach((c) => e.append(c)); return e; };
+
+  const field = (f, obj) => {
+    const box = el('div', { className: 'f' });
+    if (f.l) box.append(el('label', { textContent: f.l }));
+    if (f.type === 'image') {
+      const img = el('img', { src: '../' + (getP(obj, f.k) || ''), alt: '' });
+      const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+      file.addEventListener('change', async () => {
+        const fl = file.files[0]; if (!fl) return;
+        if (fl.size > 10e6) return msg('写真が大きすぎます（10MBまで）', 'ng');
+        msg('写真を取り込み中…', 'warn');
+        const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(fl); });
+        const res = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: fl.name, data }) }).then((r) => r.json()).catch(() => ({ error: '取り込みに失敗しました' }));
+        if (res.error) return msg(res.error, 'ng');
+        setP(obj, f.k, res.path); img.src = '../' + res.path; touch();
+      });
+      box.append(el('div', { className: 'img' }, [img, el('div', {}, [file])]));
+    } else {
+      const inp = f.type === 'area' ? el('textarea', {}) : el('input', { type: 'text' });
+      inp.value = getP(obj, f.k) || '';
+      if (f.tall) inp.style.minHeight = '210px';
+      inp.addEventListener('input', () => { setP(obj, f.k, inp.value); touch(); });
+      box.append(inp);
+    }
+    if (f.h) box.append(el('small', { textContent: f.h }));
+    return box;
+  };
+  const fields = (list, obj) => {
+    const out = []; let row = null;
+    list.forEach((f) => {
+      if (f.type === 'list') { row = null; out.push(listEditor(f, obj)); return; }
+      const n = field(f, obj);
+      if (f.half) { if (!row || row.children.length >= 2) { row = el('div', { className: 'grid2' }); out.push(row); } row.append(n); }
+      else { row = null; out.push(n); }
+    });
+    return out;
+  };
+  const listEditor = (f, obj) => {
+    const box = el('div', {});
+    const draw = () => {
+      box.innerHTML = '';
+      const arr = getP(obj, f.k) || [];
+      const addBtn = el('button', { className: 'add', type: 'button', textContent: '＋ ' + f.add });
+      addBtn.addEventListener('click', () => { const it = {}; f.fields.forEach((x) => (it[x.k] = '')); f.top ? arr.unshift(it) : arr.push(it); setP(obj, f.k, arr); touch(); draw(); });
+      if (f.top) box.append(addBtn);
+      arr.forEach((it, i) => {
+        const mv = (d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; touch(); draw(); };
+        const up = el('button', { className: 'mini', type: 'button', textContent: '↑ 上へ' });
+        const dn = el('button', { className: 'mini', type: 'button', textContent: '↓ 下へ' });
+        const del = el('button', { className: 'mini del', type: 'button', textContent: '削除' });
+        up.addEventListener('click', () => mv(-1)); dn.addEventListener('click', () => mv(1));
+        del.addEventListener('click', () => { if (confirm(`この${f.item}を削除しますか？`)) { arr.splice(i, 1); touch(); draw(); } });
+        box.append(el('div', { className: 'item' }, [el('div', { className: 'item__head' }, [el('b', { textContent: `${f.item} ${i + 1}` }), up, dn, del]), ...fields(f.fields, it)]));
+      });
+      if (!f.top) box.append(addBtn);
+    };
+    draw();
+    return box;
+  };
+
+  const build = () => {
+    const tabs = $('#tabs'), panes = $('#panes');
+    SCHEMA.forEach((s, i) => {
+      const b = el('button', { type: 'button', textContent: s.name });
+      const p = el('section', { className: 'pane' }, [el('h2', { textContent: s.name }), el('p', { className: 'desc', textContent: s.desc }), ...fields(s.fields, D)]);
+      const on = () => { [...tabs.children].forEach((x) => x.classList.remove('on')); [...panes.children].forEach((x) => x.classList.remove('on')); b.classList.add('on'); p.classList.add('on'); scrollTo(0, 0); };
+      b.addEventListener('click', on);
+      tabs.append(b); panes.append(p);
+      if (!i) on();
+    });
+  };
+
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then((r) => r.json()).catch(() => ({ error: '通信に失敗しました。管理画面を開き直してください。' }));
+  const save = async () => {
+    msg('保存中…', 'warn');
+    const r = await post('/api/content', D);
+    if (r.error) { msg(r.error, 'ng'); return false; }
+    dirty = false; msg('保存しました（このMacの中のサイトに反映済み）', 'ok'); return true;
+  };
+  $('#save').addEventListener('click', save);
+  $('#publish').addEventListener('click', async () => {
+    if (!confirm('いまの内容をネット上のサイトに公開します。よろしいですか？')) return;
+    const b = $('#publish'); b.disabled = true;
+    if (dirty && !(await save())) { b.disabled = false; return; }
+    msg('公開中…（少しお待ちください）', 'warn');
+    const r = await post('/api/publish');
+    b.disabled = false;
+    if (r.error) return msg(r.error, 'ng');
+    msg(r.nothing ? '変更はありませんでした（公開済みです）' : '公開しました。1〜2分でネット上のサイトが変わります', 'ok');
+  });
+  addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  fetch('/api/content').then((r) => r.json()).then((d) => {
+    D = d; build();
+    $('#app').hidden = false; $('#bar').hidden = false;
+  }).catch(() => { $('#away').hidden = false; });
+})();
+</script>
+</body>
+</html>

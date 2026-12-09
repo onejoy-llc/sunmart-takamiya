@@ -6,6 +6,54 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  /* ---------- 管理画面の内容（data.js）を画面に反映 ---------- */
+  const S = window.SITE;
+  if (S) {
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const get = (k) => k.split('.').reduce((o, x) => (o == null ? o : o[x]), S);
+    const lines = (v) => String(v || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const mark = (v, tag) => esc(v).replace(/\*([^*]+)\*/g, tag);
+    const safeUrl = (u) => (/^(https?:|mailto:|tel:)/i.test(u || '') ? u : '#');
+    const set = (sel, fn) => $$(sel).forEach(fn);
+    const I = S.info || {};
+    const time = `${I.open || ''}〜${I.close || ''}`;
+    const wave = (v) => esc(v).replace(/〜/g, '<i>〜</i>');
+
+    set('[data-t]', (el) => { const v = get(el.dataset.t); if (v != null) el.innerHTML = esc(v).replace(/\n/g, '<br>'); });
+    set('[data-rich]', (el) => { const v = get(el.dataset.rich); if (v != null) el.innerHTML = mark(v, '<strong>$1</strong>').replace(/\n/g, '<br>'); });
+    set('[data-head]', (el) => { const v = get(el.dataset.head); if (v != null) el.innerHTML = lines(v).map((l) => `<span class="ln"><span class="rv-up">${mark(l, '<span class="gold">$1</span>')}</span></span>`).join(''); });
+    set('[data-hero-large]', (el) => { el.innerHTML = `<em>${esc(S.hero.accent)}</em>${esc(S.hero.large)}`; });
+    set('[data-heroimg]', (el) => { if (S.hero.image && el.getAttribute('src') !== S.hero.image) el.src = S.hero.image; });
+    set('[data-time]', (el) => { el.innerHTML = wave(time); });
+    set('[data-time-plain]', (el) => { el.textContent = time; });
+    set('[data-hours]', (el) => { el.textContent = `${I.holiday || ''}　${time}`; });
+    set('[data-footaddr]', (el) => { el.textContent = `${I.company || ''}　〒${I.zip || ''} ${I.address || ''}`; });
+    set('a[href^="tel:"]', (el) => { el.href = 'tel:' + String(I.tel || '').replace(/[^0-9+]/g, ''); });
+    set('a[href^="mailto:"]', (el) => { el.href = 'mailto:' + (I.mail || ''); });
+    set('[data-insta]', (el) => { el.href = safeUrl(I.instagram); });
+    set('[data-band]', (el) => { const sep = el.dataset.sep || '★'; el.innerHTML = lines(get(el.dataset.band)).map((x) => `${esc(x)}<b>${sep}</b>`).join(''); });
+
+    const news = (S.news || []).filter((n) => n && (n.title || n.text));
+    const newsSec = $('#news');
+    if (newsSec && news.length) {
+      newsSec.hidden = false;
+      $('[data-news]').innerHTML = news.map((n) => `<li class="rv"><time>${esc(n.date)}</time><div><h3>${esc(n.title)}</h3>${n.text ? `<p>${esc(n.text).replace(/\n/g, '<br>')}</p>` : ''}</div></li>`).join('');
+    }
+    set('[data-nums]', (el) => { el.innerHTML = (S.about.nums || []).map((n) => { const dec = (String(n.value).split('.')[1] || '').length; return `<li class="rv"><p class="nums__v gold">${n.pre ? `<small>${esc(n.pre)}</small>` : ''}<b data-count="${esc(n.value)}" data-dec="${dec}">0</b>${n.unit ? `<small>${esc(n.unit)}</small>` : ''}</p><p class="nums__k">${esc(n.label)}</p></li>`; }).join(''); });
+    const icons = ['lamp', 'hammer', 'plant', 'roller', 'wrench', 'saw'];
+    set('[data-floors]', (el) => {
+      const lift = $('.lift', el);
+      el.innerHTML = (S.floor.floors || []).map((f, i) => `<article class="fl"><div class="fl__num"><span class="gold">${esc(f.no)}</span><small>F</small></div><div class="fl__body"><h3 class="fl__title">${esc(f.title)}</h3><ul class="chips">${lines(f.items).map((x) => (/^[★*]/.test(x) ? `<li class="is-hot">${esc(x.slice(1))}</li>` : `<li>${esc(x)}</li>`)).join('')}</ul></div><div class="fl__icon"><svg viewBox="0 0 64 64"><use href="#i-${icons[i % icons.length]}"/></svg></div></article>`).join('');
+      if (lift) el.prepend(lift);
+    });
+    set('[data-rows]', (el) => { el.innerHTML = (S.team.rows || []).map((r, i) => `<li class="rv"><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener" class="row"><span class="row__no">${String(i + 1).padStart(2, '0')}</span><span class="row__k">${esc(r.k)}<small>${esc(r.en)}</small></span><span class="row__t">${esc(r.t)}</span><span class="row__go"><svg viewBox="0 0 24 24"><use href="#i-insta"/></svg><i>Instagram</i></span></a></li>`).join(''); });
+    set('[data-cards]', (el) => { el.innerHTML = (S.service.cards || []).map((c) => `<article class="card tilt rv"><span class="plate__bulbs"></span><p class="card__en">${esc(c.en)}</p><h3 class="card__title gold">${esc(c.title)}</h3><p class="card__big${c.unit ? ' card__big--jp' : ''}">${wave(c.big)}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</p><p class="card__text">${esc(c.text).replace(/\n/g, '<br>')}</p></article>`).join(''); });
+    const score = parseFloat(S.voice.score) || 0;
+    set('[data-score]', (el) => { el.dataset.count = score.toFixed(1); el.dataset.dec = 1; });
+    set('[data-stars]', (el) => { const n = Math.max(0, Math.min(5, Math.round(score))); el.innerHTML = `<span>${'★'.repeat(n)}</span><span class="off">${'★'.repeat(5 - n)}</span>`; el.setAttribute('aria-label', `5点満点中${score.toFixed(1)}`); });
+    set('[data-tags]', (el) => { el.innerHTML = lines(S.voice.tags).map((x) => { const [a, b] = x.split('|'); return `<li class="rv"><b>${esc(a)}</b>${b ? `<i>${esc(b)}</i>` : ''}</li>`; }).join(''); });
+  }
+
   /* ---------- ローディング ---------- */
   const body = document.body;
   const bar = $('.loader__bar i');
@@ -67,9 +115,13 @@
   /* ---------- 営業中の表示（日本時間） ---------- */
   const st = $('.js-status');
   if (st) {
-    const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: 'numeric', hour12: false }).format(new Date());
-    if (h >= 7 && h < 19) st.textContent = 'ただいま営業中 ― 19:00まで';
-    else { st.textContent = '本日の営業は終了 ― 朝7:00オープン'; st.parentElement.classList.add('is-closed'); }
+    const info = (window.SITE && window.SITE.info) || {};
+    const op = info.open || '7:00', cl = info.close || '19:00';
+    const mins = (v) => { const m = String(v).match(/(\d+)[:：](\d+)/); return m ? +m[1] * 60 + +m[2] : 0; };
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':');
+    const now = (+parts[0] % 24) * 60 + +parts[1];
+    if (now >= mins(op) && now < mins(cl)) st.textContent = `ただいま営業中 ― ${cl}まで`;
+    else { st.textContent = `本日の営業は終了 ― ${op}オープン`; st.parentElement.classList.add('is-closed'); }
   }
 
   /* ---------- メニュー ---------- */

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Playfair+Display:ital,wght@1,600;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="is-loading">
 
@@ -43,7 +43,7 @@
   </nav>
   <a href="tel:0925318383" class="header__tel magnetic">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z"/></svg>
-    <span>092-531-8383</span>
+    <span data-t="info.tel">092-531-8383</span>
   </a>
   <button class="burger" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
@@ -57,14 +57,14 @@
     <a href="#voice"><small>05</small>お客様の声</a>
     <a href="#access"><small>06</small>アクセス</a>
   </nav>
-  <a href="tel:0925318383" class="menu__tel gold">092-531-8383</a>
+  <a href="tel:0925318383" class="menu__tel gold" data-t="info.tel">092-531-8383</a>
 </div>
 
 <main id="top">
 
 <!-- ヒーロー -->
 <section class="hero">
-  <div class="hero__photo" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high"></div>
+  <div class="hero__photo" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high" data-heroimg></div>
   <div class="hero__burst" aria-hidden="true"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <canvas class="hero__canvas" aria-hidden="true"></canvas>
@@ -85,23 +85,23 @@
   <div class="hero__body">
     <p class="hero__label"><i></i><span>HOME CENTER SUNMART TAKAMIYA</span><i></i></p>
     <h1 class="hero__title">
-      <span class="hero__line hero__line--s"><span class="up">福岡で最初に</span></span>
-      <span class="hero__line hero__line--l"><span class="up gold gold--deep"><em>DIY</em>を始めた店。</span></span>
+      <span class="hero__line hero__line--s"><span class="up" data-t="hero.small">福岡で最初に</span></span>
+      <span class="hero__line hero__line--l"><span class="up gold gold--deep" data-hero-large><em>DIY</em>を始めた店。</span></span>
     </h1>
-    <p class="hero__lead up-fade">工具も、木材も、園芸も、暮らしの道具も。<br>街のまんなか・高宮で、<wbr>朝7時からシャッターを開けています。</p>
+    <p class="hero__lead up-fade" data-t="hero.lead">工具も、木材も、園芸も、暮らしの道具も。<br>街のまんなか・高宮で、<wbr>朝7時からシャッターを開けています。</p>
 
     <div class="hero__plates">
       <div class="plate tilt up-fade">
         <span class="plate__bulbs"></span>
         <small>OPEN 365 DAYS</small>
-        <strong>年中無休</strong>
-        <b class="plate__time">7:00<i>〜</i>19:00</b>
+        <strong data-t="info.holiday">年中無休</strong>
+        <b class="plate__time" data-time>7:00<i>〜</i>19:00</b>
       </div>
       <div class="plate tilt up-fade">
         <span class="plate__bulbs"></span>
         <small>FREE DELIVERY</small>
-        <strong>近隣送料無料</strong>
-        <b class="plate__note">1,000円以上お買い上げの方に限り</b>
+        <strong data-t="plates.title">近隣送料無料</strong>
+        <b class="plate__note" data-t="plates.note">1,000円以上お買い上げの方に限り</b>
       </div>
     </div>
   </div>
@@ -119,9 +119,19 @@
 
 <!-- 流れる帯 -->
 <div class="bands" aria-hidden="true">
-  <div class="band band--gold"><div class="band__track" data-marquee>年中無休<b>★</b>朝7時オープン<b>★</b>近隣送料無料<b>★</b>工具<b>★</b>木材<b>★</b>ペンキ<b>★</b>建築金物<b>★</b>園芸<b>★</b>アンティーク家具<b>★</b>生活雑貨<b>★</b></div></div>
-  <div class="band band--black"><div class="band__track band__track--rev" data-marquee>SUNDAY CARPENTER CENTER<b>✦</b>DO IT YOURSELF<b>✦</b>SUNMART TAKAMIYA<b>✦</b>DESIGN PRODUCED BY ZEST<b>✦</b></div></div>
+  <div class="band band--gold"><div class="band__track" data-marquee data-band="bands.gold">年中無休<b>★</b>朝7時オープン<b>★</b>近隣送料無料<b>★</b>工具<b>★</b>木材<b>★</b>ペンキ<b>★</b>建築金物<b>★</b>園芸<b>★</b>アンティーク家具<b>★</b>生活雑貨<b>★</b></div></div>
+  <div class="band band--black"><div class="band__track band__track--rev" data-marquee data-band="bands.black" data-sep="✦">SUNDAY CARPENTER CENTER<b>✦</b>DO IT YOURSELF<b>✦</b>SUNMART TAKAMIYA<b>✦</b>DESIGN PRODUCED BY ZEST<b>✦</b></div></div>
 </div>
+
+<!-- お知らせ（管理画面で追加すると表示されます） -->
+<section class="news sec" id="news" hidden>
+  <div class="sec__head rv">
+    <p class="sec__en">News</p>
+    <p class="sec__no">NEW</p>
+  </div>
+  <h2 class="sec__title"><span class="ln"><span class="rv-up">お店からの<span class="gold">お知らせ。</span></span></span></h2>
+  <ul class="newslist" data-news></ul>
+</section>
 
 <!-- 私たちのこと -->
 <section class="about sec" id="about">
@@ -130,19 +140,19 @@
     <p class="sec__no">01</p>
   </div>
   <div class="about__grid">
-    <h2 class="about__copy">
+    <h2 class="about__copy" data-head="about.title">
       <span class="ln"><span class="rv-up">「自分でやる」を、</span></span>
       <span class="ln"><span class="rv-up">この街に<span class="gold">最初に</span></span></span>
       <span class="ln"><span class="rv-up">持ち込んだ店です。</span></span>
     </h2>
     <div class="about__text">
-      <p class="rv">ホームセンターサンマートは、<strong>「DIY」を福岡で最初に始めたお店</strong>です。看板に掲げる「SUNDAY CARPENTER CENTER」──日曜大工の店、という名前のとおり、つくる人・直す人のそばに立ち続けてきました。</p>
-      <p class="rv">ホームセンターといえば郊外、という福岡で、サンマートがあるのは街のまんなか・高宮。ネジ1本から木材、ペンキ、照明、アンティーク家具まで、3つのフロアにぎっしり詰め込んでお待ちしています。</p>
+      <p class="rv" data-rich="about.text1">ホームセンターサンマートは、<strong>「DIY」を福岡で最初に始めたお店</strong>です。看板に掲げる「SUNDAY CARPENTER CENTER」──日曜大工の店、という名前のとおり、つくる人・直す人のそばに立ち続けてきました。</p>
+      <p class="rv" data-rich="about.text2">ホームセンターといえば郊外、という福岡で、サンマートがあるのは街のまんなか・高宮。ネジ1本から木材、ペンキ、照明、アンティーク家具まで、3つのフロアにぎっしり詰め込んでお待ちしています。</p>
       <a href="#floor" class="btn magnetic rv"><span>フロアガイドを見る</span><i>→</i></a>
     </div>
   </div>
 
-  <ul class="nums">
+  <ul class="nums" data-nums>
     <li class="rv"><p class="nums__v gold"><b data-count="365">0</b><small>日</small></p><p class="nums__k">年中無休で営業</p></li>
     <li class="rv"><p class="nums__v gold"><small>朝</small><b data-count="7">0</b><small>時</small></p><p class="nums__k">現場の前に寄れる開店時間</p></li>
     <li class="rv"><p class="nums__v gold"><b data-count="3">0</b><small>フロア</small></p><p class="nums__k">工具から家具まで</p></li>
@@ -156,10 +166,10 @@
     <p class="sec__en">Floor Guide</p>
     <p class="sec__no">02</p>
   </div>
-  <h2 class="sec__title"><span class="ln"><span class="rv-up">3フロア、<span class="gold">ぜんぶ売り場。</span></span></span></h2>
-  <p class="sec__lead rv">取扱商品をフロアごとにご案内します。探しものが見つからないときは、お近くのスタッフに声をかけてください。</p>
+  <h2 class="sec__title" data-head="floor.title"><span class="ln"><span class="rv-up">3フロア、<span class="gold">ぜんぶ売り場。</span></span></span></h2>
+  <p class="sec__lead rv" data-t="floor.lead">取扱商品をフロアごとにご案内します。探しものが見つからないときは、お近くのスタッフに声をかけてください。</p>
 
-  <div class="floor__wrap">
+  <div class="floor__wrap" data-floors>
     <div class="lift" aria-hidden="true"><i class="lift__bar"></i><span class="lift__car">▲</span></div>
 
     <article class="fl" data-floor="3">
@@ -203,10 +213,10 @@
     <p class="sec__en">What We Do</p>
     <p class="sec__no">03</p>
   </div>
-  <h2 class="sec__title"><span class="ln"><span class="rv-up">売るだけじゃ、<span class="gold">終わらない。</span></span></span></h2>
-  <p class="sec__lead rv">ちょっとした工事も、工作も、オリジナルデザインの家具も。それぞれの最新の様子はInstagramでお届けしています。</p>
+  <h2 class="sec__title" data-head="team.title"><span class="ln"><span class="rv-up">売るだけじゃ、<span class="gold">終わらない。</span></span></span></h2>
+  <p class="sec__lead rv" data-t="team.lead">ちょっとした工事も、工作も、オリジナルデザインの家具も。それぞれの最新の様子はInstagramでお届けしています。</p>
 
-  <ul class="rows">
+  <ul class="rows" data-rows>
     <li class="rv"><a href="https://www.instagram.com/sunmartsatoru" target="_blank" rel="noopener" class="row">
       <span class="row__no">01</span>
       <span class="row__k">工事<small>Construction</small></span>
@@ -247,9 +257,9 @@
     <p class="sec__en">Service</p>
     <p class="sec__no">04</p>
   </div>
-  <h2 class="sec__title"><span class="ln"><span class="rv-up">毎日あいてる。<span class="gold">家まで届く。</span></span></span></h2>
+  <h2 class="sec__title" data-head="service.title"><span class="ln"><span class="rv-up">毎日あいてる。<span class="gold">家まで届く。</span></span></span></h2>
 
-  <div class="cards">
+  <div class="cards" data-cards>
     <article class="card tilt rv">
       <span class="plate__bulbs"></span>
       <p class="card__en">Open 365 days</p>
@@ -275,13 +285,13 @@
   </div>
   <div class="voice__grid">
     <div class="voice__score rv">
-      <p class="voice__num gold"><b data-count="4.0" data-dec="1">0</b></p>
-      <p class="voice__stars" aria-label="5点満点中4.0"><span>★★★★</span><span class="off">★</span></p>
-      <p class="voice__meta">Googleクチコミ <b>749</b>件</p>
+      <p class="voice__num gold"><b data-count="4.0" data-dec="1" data-score>0</b></p>
+      <p class="voice__stars" data-stars aria-label="5点満点中4.0"><span>★★★★</span><span class="off">★</span></p>
+      <p class="voice__meta">Googleクチコミ <b data-t="voice.count">749</b>件</p>
     </div>
     <div class="voice__body">
-      <h2 class="voice__title"><span class="ln"><span class="rv-up">クチコミでよく</span></span><span class="ln"><span class="rv-up">話題になる<span class="gold">こと。</span></span></span></h2>
-      <ul class="tags">
+      <h2 class="voice__title" data-head="voice.title"><span class="ln"><span class="rv-up">クチコミでよく</span></span><span class="ln"><span class="rv-up">話題になる<span class="gold">こと。</span></span></span></h2>
+      <ul class="tags" data-tags>
         <li class="rv"><b>DIY</b><i>47</i></li>
         <li class="rv"><b>駐車場</b><i>24</i></li>
         <li class="rv"><b>駄菓子</b><i>10</i></li>
@@ -290,14 +300,14 @@
         <li class="rv"><b>こだわりの照明器具</b></li>
         <li class="rv"><b>フレンドリーな店員</b></li>
       </ul>
-      <p class="voice__note rv">「街なかにある老舗」「店の広さのわりに品数が多い」「駄菓子コーナーが楽しい」といった声をいただいています。<br><small>※Googleマップのクチコミ内容をもとに要約しています（件数は掲載時点）。</small></p>
+      <p class="voice__note rv"><span data-t="voice.note">「街なかにある老舗」「店の広さのわりに品数が多い」「駄菓子コーナーが楽しい」といった声をいただいています。</span><br><small>※Googleマップのクチコミ内容をもとに要約しています（件数は掲載時点）。</small></p>
       <a href="https://www.google.com/maps/place/%E3%82%B5%E3%83%B3%E3%83%9E%E3%83%BC%E3%83%88/@33.5711091,130.4091782,17z/data=!4m6!3m5!1s0x3541917493dc1b61:0xb19668f7d152584e!8m2!3d33.5711091!4d130.4091782!16s%2Fg%2F1vlz846b" target="_blank" rel="noopener" class="btn btn--line magnetic rv"><span>Googleマップでクチコミを読む</span><i>↗</i></a>
     </div>
   </div>
 </section>
 
 <div class="bands bands--single" aria-hidden="true">
-  <div class="band band--gold"><div class="band__track" data-marquee>ご来店お待ちしています<b>★</b>年中無休 7:00〜19:00<b>★</b>福岡市南区高宮1丁目3-25<b>★</b>TEL 092-531-8383<b>★</b></div></div>
+  <div class="band band--gold"><div class="band__track" data-marquee data-band="bands.bottom">ご来店お待ちしています<b>★</b>年中無休 7:00〜19:00<b>★</b>福岡市南区高宮1丁目3-25<b>★</b>TEL 092-531-8383<b>★</b></div></div>
 </div>
 
 <!-- アクセス -->
@@ -306,7 +316,7 @@
     <p class="sec__en">Access</p>
     <p class="sec__no">06</p>
   </div>
-  <h2 class="sec__title"><span class="ln"><span class="rv-up">高宮で、<span class="gold">待ってます。</span></span></span></h2>
+  <h2 class="sec__title" data-head="access.title"><span class="ln"><span class="rv-up">高宮で、<span class="gold">待ってます。</span></span></span></h2>
 
   <div class="access__grid">
     <div class="access__map rv">
@@ -314,11 +324,11 @@
       <span class="access__frame" aria-hidden="true"></span>
     </div>
     <dl class="info">
-      <div class="rv"><dt>店名</dt><dd>ホームセンター サンマート 高宮店<small>株式会社サンマート</small></dd></div>
-      <div class="rv"><dt>住所</dt><dd>〒815-0083<br>福岡県福岡市南区高宮1丁目3-25</dd></div>
-      <div class="rv"><dt>営業時間</dt><dd><b class="gold info__time">7:00〜19:00</b><small>年中無休</small></dd></div>
-      <div class="rv"><dt>電話</dt><dd><a href="tel:0925318383" class="info__link">092-531-8383</a></dd></div>
-      <div class="rv"><dt>メール</dt><dd><a href="mailto:info@sunmart.jp" class="info__link info__link--s">info@sunmart.jp</a></dd></div>
+      <div class="rv"><dt>店名</dt><dd><span data-t="info.name">ホームセンター サンマート 高宮店</span><small data-t="info.company">株式会社サンマート</small></dd></div>
+      <div class="rv"><dt>住所</dt><dd>〒<span data-t="info.zip">815-0083</span><br><span data-t="info.address">福岡県福岡市南区高宮1丁目3-25</span></dd></div>
+      <div class="rv"><dt>営業時間</dt><dd><b class="gold info__time" data-time-plain>7:00〜19:00</b><small data-t="info.holiday">年中無休</small></dd></div>
+      <div class="rv"><dt>電話</dt><dd><a href="tel:0925318383" class="info__link" data-t="info.tel">092-531-8383</a></dd></div>
+      <div class="rv"><dt>メール</dt><dd><a href="mailto:info@sunmart.jp" class="info__link info__link--s" data-t="info.mail">info@sunmart.jp</a></dd></div>
       <div class="rv info__btns">
         <a href="https://www.google.com/maps/dir/?api=1&destination=33.5711091,130.4091782" target="_blank" rel="noopener" class="btn magnetic"><span>ここへのルートを見る</span><i>↗</i></a>
       </div>
@@ -331,17 +341,17 @@
 <!-- フッター -->
 <footer class="footer">
   <div class="footer__cta">
-    <p class="footer__small rv">お探しの商品・在庫のお問い合わせはお電話で</p>
-    <a href="tel:0925318383" class="footer__tel rv"><span class="gold">092-531-8383</span></a>
-    <p class="footer__hours rv">年中無休　7:00〜19:00</p>
+    <p class="footer__small rv" data-t="footer.small">お探しの商品・在庫のお問い合わせはお電話で</p>
+    <a href="tel:0925318383" class="footer__tel rv"><span class="gold" data-t="info.tel">092-531-8383</span></a>
+    <p class="footer__hours rv" data-hours>年中無休　7:00〜19:00</p>
   </div>
   <div class="footer__giant" aria-hidden="true"><span class="gold">SUNMART</span></div>
   <div class="footer__bottom">
-    <p>株式会社サンマート　〒815-0083 福岡市南区高宮1丁目3-25</p>
+    <p data-footaddr>株式会社サンマート　〒815-0083 福岡市南区高宮1丁目3-25</p>
     <nav>
-      <a href="https://www.instagram.com/sunmart_takamiya/" target="_blank" rel="noopener">Instagram（販売）</a>
+      <a href="https://www.instagram.com/sunmart_takamiya/" target="_blank" rel="noopener" data-insta>Instagram（販売）</a>
       <a href="https://www.instagram.com/sunmart_fukuoka" target="_blank" rel="noopener">Instagram（NEWS）</a>
-      <a href="mailto:info@sunmart.jp">info@sunmart.jp</a>
+      <a href="mailto:info@sunmart.jp" data-t="info.mail">info@sunmart.jp</a>
     </nav>
     <small>©2011 sunmart.</small>
   </div>
@@ -351,7 +361,7 @@
 <nav class="dock" aria-label="クイックメニュー">
   <a href="tel:0925318383"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z"/></svg>電話する</a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=33.5711091,130.4091782" target="_blank" rel="noopener" class="dock__main"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>地図・ルート</a>
-  <a href="https://www.instagram.com/sunmart_takamiya/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-insta"/></svg>Instagram</a>
+  <a href="https://www.instagram.com/sunmart_takamiya/" target="_blank" rel="noopener" data-insta><svg viewBox="0 0 24 24"><use href="#i-insta"/></svg>Instagram</a>
 </nav>
 
 <!-- アイコン -->
@@ -370,6 +380,7 @@
   </defs>
 </svg>
 
-<script src="js/main.js?v=1"></script>
+<script src="data.js?v=mxfqvhjd"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
