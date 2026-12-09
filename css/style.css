@@ -92,6 +92,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---- ヒーロー ---- */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:120px var(--pad) 130px;overflow:hidden;isolation:isolate;text-align:center}
+.hero__photo{position:absolute;inset:0;z-index:-5;overflow:hidden;opacity:0;transition:opacity 2.4s ease .5s;-webkit-mask:linear-gradient(#000 62%,transparent 97%);mask:linear-gradient(#000 62%,transparent 97%)}
+.loaded .hero__photo{opacity:1}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 36%;filter:saturate(1.15) contrast(1.12) brightness(.82) sepia(.18);transform:scale(1.1);animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{0%{transform:scale(1.1) translate3d(0,1%,0)}100%{transform:scale(1.01) translate3d(0,-1%,0)}}
+.hero__photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(226,184,74,.0) 35%,rgba(255,236,170,.16) 50%,rgba(226,184,74,0) 65%);background-size:300% 100%;mix-blend-mode:screen;animation:photoSweep 9s ease-in-out infinite}
+@keyframes photoSweep{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.hero__photo::after{content:"";position:absolute;inset:0;z-index:2;background:
+  radial-gradient(64% 46% at 50% 56%,rgba(7,6,5,.86),rgba(7,6,5,.5) 62%,transparent 100%),
+  linear-gradient(90deg,rgba(7,6,5,.85),transparent 22%,transparent 78%,rgba(7,6,5,.85)),
+  linear-gradient(rgba(7,6,5,.5),rgba(7,6,5,.05) 16%,rgba(7,6,5,.3) 60%,#070605 96%)}
 .hero__burst{position:absolute;left:50%;top:46%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,rgba(226,184,74,.17) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 16%,transparent 44%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 16%,transparent 44%);animation:spin 90s linear infinite;z-index:-4}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero__glow{position:absolute;inset:0;z-index:-3;background:radial-gradient(60% 46% at 50% 44%,rgba(226,184,74,.30),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(143,106,23,.35),transparent 70%);animation:breath 6s ease-in-out infinite}
@@ -336,7 +346,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .header{gap:8px;padding:10px 14px}
   .header__tel{display:none}
   .header__logo-en{font-size:26px}
-  .hero{padding:96px 18px 150px}
+  .hero{padding:236px 18px 150px}
+  .hero__photo img{position:absolute;left:0;top:-60px;height:calc(100% + 60px);object-position:26% 0}
+  .hero__photo::after{background:
+    linear-gradient(rgba(7,6,5,.55),rgba(7,6,5,0) 8%,rgba(7,6,5,.1) 20%,rgba(7,6,5,.8) 34%,rgba(7,6,5,.72) 70%,#070605 96%)}
+  .tool--1{top:27%!important}.tool--2{top:26%!important}
   .hero__line--l{font-size:11.6vw}
   .hero__lead br{display:none}
   .tool--5,.tool--6{display:none}
@@ -372,6 +386,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .dock svg{width:20px;height:20px;fill:var(--gold)}
   .dock a.dock__main{background:var(--grad);background-size:220% 100%;animation:shine 5s linear infinite;color:#120d02}
   .dock a.dock__main svg{fill:#120d02}
+}
+
+/* PC：外観写真の看板を見出しの上に見せる */
+@media (min-width:821px){
+  .hero{padding-top:calc(66px + 12vw);padding-bottom:110px}
+  .hero__photo{-webkit-mask:radial-gradient(ellipse 60% 62% at 50% 22%,#000 34%,transparent 100%);mask:radial-gradient(ellipse 60% 62% at 50% 22%,#000 34%,transparent 100%)}
+  .hero__photo img{position:absolute;width:62vw;height:auto;left:calc(50% - 20.5vw);top:calc(70px - 14vw);object-fit:fill;transform-origin:33% 23%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 24%,#000 62%,transparent 96%);mask:linear-gradient(90deg,transparent 2%,#000 24%,#000 62%,transparent 96%)}
+  .hero__photo::after{background:linear-gradient(rgba(7,6,5,.45),rgba(7,6,5,0) 9%,rgba(7,6,5,.08) 22%,rgba(7,6,5,.82) 36%,rgba(7,6,5,.8) 70%,#070605 96%)}
+  .hero__burst{top:58%}
+  .tool--1{top:36%}.tool--2{top:34%}.tool--5{top:30%;left:20%}.tool--6{top:29%;right:20%}
 }
 
 @media (prefers-reduced-motion:reduce){
